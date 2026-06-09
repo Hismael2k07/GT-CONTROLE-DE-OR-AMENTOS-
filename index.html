@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GT Materiais - Sistema de Orçamentos</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>GT Materiais de Construção</h1>
+        <p>Sistema de Controle de Orçamentos e Vendas</p>
+    </header>
+
+    <main>
+
+        <!-- DASHBOARD -->
+
+        <section class="dashboard">
+
+            <div class="card">
+                <h3>Orçamentos</h3>
+                <span id="totalOrcamentos">0</span>
+            </div>
+
+            <div class="card">
+                <h3>Vendas</h3>
+                <span id="totalVendas">0</span>
+            </div>
+
+            <div class="card">
+                <h3>Valor Vendido</h3>
+                <span id="valorVendido">R$ 0,00</span>
+            </div>
+
+        </section>
+
+        <!-- CADASTRO -->
+
+        <section class="cadastro">
+
+            <h2>Novo Orçamento</h2>
+
+            <div class="formulario">
+
+                <input type="text" id="cliente" placeholder="Nome do Cliente">
+
+                <input type="text" id="telefone" placeholder="Telefone">
+
+                <input type="text" id="vendedor" placeholder="Nome do Vendedor">
+
+                <input type="number" id="valor" placeholder="Valor do Orçamento">
+
+                <button onclick="salvarOrcamento()">
+                    Salvar Orçamento
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- PESQUISA -->
+
+        <section>
+
+            <h2>Pesquisar</h2>
+
+            <input
+                type="text"
+                id="pesquisa"
+                placeholder="Pesquisar cliente, vendedor ou orçamento"
+                onkeyup="filtrarOrcamentos()">
+
+        </section>
+
+        <!-- TABELA ORÇAMENTOS -->
+
+        <section>
+
+            <h2>Orçamentos</h2>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Nº</th>
+                        <th>Cliente</th>
+                        <th>Telefone</th>
+                        <th>Vendedor</th>
+                        <th>Valor</th>
+                        <th>Data</th>
+                        <th>Ações</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="listaOrcamentos">
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <!-- TABELA VENDAS -->
+
+        <section>
+
+            <h2>Vendas Fechadas</h2>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Nº</th>
+                        <th>Cliente</th>
+                        <th>Vendedor</th>
+                        <th>Valor</th>
+                        <th>Data</th>
+                        <th>Ações</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="listaVendas">
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <!-- RELATÓRIOS -->
+
+        <section class="relatorios">
+
+            <h2>Relatórios</h2>
+
+            <button onclick="gerarRelatorioDiario()">
+                Relatório Diário
+            </button>
+
+            <button onclick="gerarRelatorioSemanal()">
+                Relatório Semanal
+            </button>
+
+            <div id="resultadoRelatorio">
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>
